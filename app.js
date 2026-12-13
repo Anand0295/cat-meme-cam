@@ -153,7 +153,7 @@ function classifyFrame(handRes, faceRes, now) {
     for (const lm of hands) {
       if (classifyHand(lm) === "oneFingerUp") {
         const tipDist = Math.hypot(lm[8].x - lastFace.mouthCenter.x, lm[8].y - lastFace.mouthCenter.y) / lastFace.faceWidth;
-        if (tipDist < 0.75) return "shhh";
+        if (tipDist < 1.15) return "shhh";
       }
       const palm = lm[9];
       const d = Math.hypot(palm.x - lastFace.mouthCenter.x, palm.y - lastFace.mouthCenter.y) / lastFace.faceWidth;
