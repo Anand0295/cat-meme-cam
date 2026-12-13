@@ -85,7 +85,7 @@ function angleDeg(v1, v2) {
 }
 
 function fingerExtended(lm, mcp, pip, tip) {
-  return angleDeg(vec(lm[mcp], lm[pip]), vec(lm[pip], lm[tip])) < 45;
+  return angleDeg(vec(lm[mcp], lm[pip]), vec(lm[pip], lm[tip])) < 58;
 }
 
 function yawFromTransformMatrix(matrixData) {
@@ -106,9 +106,7 @@ function classifyHand(lm) {
   const thumbExt = angleDeg(vec(lm[1], lm[2]), vec(lm[2], lm[4])) < 35;
 
   if (indexExt && pinkyExt && !middleExt && !ringExt) return "rockstar";
-  if (indexExt && !middleExt && !ringExt && !pinkyExt) {
-    return lm[8].y < lm[5].y ? "oneFingerUp" : "shhh";
-  }
+  if (indexExt && !middleExt && !ringExt && !pinkyExt) return "oneFingerUp";
   if (!indexExt && !middleExt && !ringExt && !pinkyExt && !thumbExt) return "fist";
   if (indexExt && middleExt && ringExt && pinkyExt) {
     const palmUp = lm[0].y > lm[9].y && dist(lm[4], lm[17]) / handScale > 0.6;
@@ -153,10 +151,14 @@ function classifyFrame(handRes, faceRes, now) {
       ? HAND_COVER_FACE_DIST_FACE_SEEN
       : HAND_COVER_FACE_DIST_FACE_LOST;
     for (const lm of hands) {
+      if (classifyHand(lm) === "oneFingerUp") {
+        const tipDist = Math.hypot(lm[8].x - lastFace.mouthCenter.x, lm[8].y - lastFace.mouthCenter.y) / lastFace.faceWidth;
+        if (tipDist < 0.75) return "shhh";
+      }
       const palm = lm[9];
       const d = Math.hypot(palm.x - lastFace.mouthCenter.x, palm.y - lastFace.mouthCenter.y) / lastFace.faceWidth;
       if (d < threshold) {
-        return lastFace.mouthOpen > 0.12 ? "crashOutCat" : "handCoverFace";
+        return lastFace.mouthOpen > 0.06 ? "crashOutCat" : "handCoverFace";
       }
     }
   }
