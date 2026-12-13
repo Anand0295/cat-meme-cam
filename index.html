@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cat Meme Cam</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="title-group">
+        <span class="badge">LIVE CV</span>
+        <h1>cat meme cam</h1>
+      </div>
+      <div class="controls">
+        <button id="start-cam-btn" class="btn primary">start webcam</button>
+        <div class="gesture-pills" id="gesture-pills"></div>
+      </div>
+    </header>
+
+    <main class="split">
+      <section class="pane cam-pane">
+        <video id="video" playsinline muted autoplay></video>
+        <div id="debugHud" class="debug-hud">waiting for camera...</div>
+        <div class="cam-placeholder" id="cam-placeholder">
+          <p>click <strong>start webcam</strong> for live hand + face detection</p>
+          <p class="small">or click any gesture pill above to preview the cat memes</p>
+        </div>
+      </section>
+
+      <section class="pane meme-pane">
+        <img id="memeImg" src="memes/pokercat.jpg" alt="Cat meme" />
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
